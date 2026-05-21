@@ -27,10 +27,11 @@ export async function registerUser(formData: FormData) {
 
     await createSession(userId);
   } catch (error: any) {
+    console.error("Registration error:", error);
     if (error.code === 'ER_DUP_ENTRY') {
       return { error: "Email already in use" };
     }
-    return { error: "Failed to register user" };
+    return { error: "Failed to register user: " + (error.message || "Unknown error") };
   }
 
   return { success: true };
